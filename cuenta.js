@@ -3,7 +3,7 @@
 // La sesión vive en esta pestaña (sessionStorage): al cerrarla no queda abierta para otra persona.
 (function () {
 	"use strict";
-	var LARGO = 12, REENVIO = 60, ESPERA = 12000, LLAVE = "ren_sesion";
+	var LARGO = 12, REENVIO = 60, ESPERA = 12000, LLAVE = "ren_sesion", PEDIDO = "ren_codigo", DURA = 3600000;
 	var CONOCIDAS = {
 		gold: "Diez trajes, y piezas para la katana, el propulsor y Shira.",
 		platinum: "Todo lo de GOLD y veinte trajes más, con sus propias piezas."
@@ -16,20 +16,32 @@
 		sesion = nueva;
 		if (nueva) sessionStorage.setItem(LLAVE, JSON.stringify(nueva)); else sessionStorage.removeItem(LLAVE);
 	}
+	// El código pedido se recuerda aparte: al ir a buscarlo al correo, el celular puede recargar la pestaña.
+	function recordar(cuando) {
+		enviado = cuando;
+		if (cuando) sessionStorage.setItem(PEDIDO, JSON.stringify({ correo: correo, enviado: cuando })); else sessionStorage.removeItem(PEDIDO);
+	}
+	function pedidoAntes() {
+		var p = null;
+		try { p = JSON.parse(sessionStorage.getItem(PEDIDO)); } catch (e) { p = null; }
+		if (!p || !p.correo || Date.now() - p.enviado > DURA) return false;
+		correo = p.correo; enviado = p.enviado;
+		return true;
+	}
 	function avisar(donde, texto, clase) { donde.textContent = texto || ""; donde.className = "aviso " + (clase || ""); }
 
 	// Devuelve {estado, datos}; estado 0 = no hubo respuesta.
-	async function pedir(ruta, cuerpo, pase) {
+	async function pedir(ruta, cuerpo, pase, espera) {
 		var cabeceras = { "Content-Type": "application/json", apikey: REN.clave };
 		if (pase) cabeceras.Authorization = "Bearer " + pase;
-		var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, ESPERA);
+		var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, espera || ESPERA);
 		try {
 			var r = await fetch(REN.url + ruta, { method: "POST", headers: cabeceras, body: JSON.stringify(cuerpo), signal: corte.signal, credentials: "omit" });
 			var texto = await r.text(), datos = null;
 			try { datos = texto ? JSON.parse(texto) : null; } catch (e) { datos = null; }
 			return { estado: r.status, datos: datos };
 		} catch (e) {
-			return { estado: 0, datos: null };
+			return { estado: 0, datos: null, tarde: corte.signal.aborted };
 		} finally { clearTimeout(reloj); }
 	}
 	function problema(r) {
@@ -90,17 +102,34 @@
 		var falta = Math.ceil(REENVIO - (Date.now() - enviado) / 1000);
 		if (enviado && falta > 0) return avisar($("aviso"), "Podrás pedir otro en " + falta + " segundos.");
 		avisar($("aviso"), "Enviando...");
-		var r = await pedir("/auth/v1/otp", { email: correo, create_user: true });
-		if (r.estado === 429) return avisar($("aviso"), "Ya se pidieron varios códigos. Espera un momento y prueba otra vez.", "mal");
+		var r = await pedir("/auth/v1/otp", { email: correo, create_user: true }, null, 25000);  // Mandar un correo tarda
+		if (r.estado === 429) {
+			// Frenado: o ya salió uno para este correo hace menos de un minuto, o se llegó al tope por hora.
+			var resta = /after (\d+) second/.exec((r.datos && (r.datos.msg || r.datos.message)) || "");
+			if (resta) recordar(Date.now() - (REENVIO - Number(resta[1])) * 1000);
+			return escribirlo(resta ? "Ya te mandamos uno hace un momento: escríbelo aquí. Podrás pedir otro en " + resta[1] + " segundos."
+				: "Se pidieron demasiados códigos. Si ya te llegó uno, escríbelo aquí. Si no, prueba dentro de una hora.");
+		}
+		if (r.tarde) return escribirlo("El servidor está tardando. Si te llega el código, escríbelo aquí.");
 		if (r.estado === 400 || r.estado === 422) return avisar($("aviso"), "Ese correo no parece válido.", "mal");
 		var mal = problema(r);
 		if (mal) return avisar($("aviso"), mal, "mal");
-		enviado = Date.now();
+		recordar(Date.now());
+		escribirlo("Código enviado.", "bien");
+	}
+	function escribirlo(texto, clase) {
 		$("a_quien").textContent = correo;
 		mostrar("entrar");
-		avisar($("aviso"), "Código enviado.", "bien");
+		avisar($("aviso"), texto, clase);
 		$("pin").value = "";
 		$("pin").focus();
+	}
+	function leerCorreo() {
+		var nuevo = $("correo").value.trim().toLowerCase();
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nuevo)) { avisar($("aviso"), "Revisa el correo: le falta algo.", "mal"); return false; }
+		if (nuevo !== correo) enviado = 0;
+		correo = nuevo;
+		return true;
 	}
 
 	async function ediciones() {
@@ -126,14 +155,11 @@
 
 	$("p_correo").addEventListener("submit", function (e) {
 		e.preventDefault();
-		var nuevo = $("correo").value.trim().toLowerCase();
-		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nuevo)) return avisar($("aviso"), "Revisa el correo: le falta algo.", "mal");
-		if (nuevo !== correo) enviado = 0;
-		correo = nuevo;
-		hacer(mandar);
+		if (leerCorreo()) hacer(mandar);
 	});
+	$("ya_tengo").addEventListener("click", function () { if (leerCorreo()) escribirlo(""); });
 	$("otro").addEventListener("click", function () { hacer(mandar); });
-	$("cambiar").addEventListener("click", function () { avisar($("aviso")); mostrar("correo"); $("correo").focus(); });
+	$("cambiar").addEventListener("click", function () { recordar(0); avisar($("aviso")); mostrar("correo"); $("correo").focus(); });
 
 	$("p_entrar").addEventListener("submit", function (e) {
 		e.preventDefault();
@@ -147,7 +173,7 @@
 			var mal = problema(r) || (abrir(r.datos, correo) ? "" : "El servidor contestó algo raro. Prueba otra vez.");
 			if (mal) return avisar($("aviso"), mal, "mal");
 			avisar($("aviso"));
-			enviado = 0;
+			recordar(0);
 			mostrar("adentro");
 			await ediciones();
 		});
@@ -216,5 +242,9 @@
 		});
 	});
 
-	if (sesion && sesion.renovador) { mostrar("adentro"); ediciones(); } else { guardar(null); mostrar("correo"); }
+	if (sesion && sesion.renovador) { mostrar("adentro"); ediciones(); }
+	else {
+		guardar(null);
+		if (pedidoAntes()) escribirlo("Ya pediste un código. Cuando te llegue, escríbelo aquí."); else mostrar("correo");
+	}
 })();

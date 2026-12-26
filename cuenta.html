@@ -29,12 +29,12 @@
 	<form class="panel" id="p_correo" hidden novalidate>
 		<p>Escribe tu correo y te mandamos un código para entrar. No hace falta contraseña.</p>
 		<label>Correo<input id="correo" type="email" autocomplete="email" maxlength="254" required></label>
-		<button class="boton">Enviar código</button>
+		<div class="botones"><button class="boton">Enviar código</button><button type="button" class="boton suave" id="ya_tengo">Ya tengo un código</button></div>
 		<p class="tenue">Al entrar aceptas cómo cuidamos tus datos: <a href="privacidad.html">privacidad</a>.</p>
 	</form>
 
 	<form class="panel" id="p_entrar" hidden novalidate>
-		<p>Te mandamos un código a <b id="a_quien"></b>. Puede tardar un minuto; mira también en correo no deseado.</p>
+		<p>Escribe el último código que te llegó a <b id="a_quien"></b>. Puede tardar un minuto; mira también en correo no deseado.</p>
 		<label>Código del correo<input id="pin" class="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>
 		<div class="botones"><button class="boton">Entrar</button><button type="button" class="boton suave" id="otro">Enviar otro</button><button type="button" class="boton suave" id="cambiar">Cambiar el correo</button></div>
 	</form>
@@ -72,6 +72,6 @@
 </main>
 <footer class="pie"><span>© 2026 Team Muyosan</span><a href="privacidad.html">Privacidad</a></footer>
 <script src="config.js"></script>
-<script src="cuenta.js"></script>
+<script src="cuenta.js?v=2"></script>
 </body>
 </html>
