@@ -103,11 +103,22 @@
 	});
 	if (REN.trailer) {
 		var ver = crear("a", "boton", "Ver el tráiler");
-		ver.href = REN.trailer;
+		ver.dataset.trailer = "";
 		uno("span", trailer).replaceWith(ver);
-		if (/^https?:/.test(REN.trailer)) { ver.target = "_blank"; ver.rel = "noopener"; }
-		else ver.addEventListener("click", function (e) { e.preventDefault(); abrir([{ video: REN.trailer, pie: "Tráiler" }], 0); });
+		todos("[data-trailer]").forEach(function (ver) {
+			ver.href = REN.trailer; ver.hidden = false;
+			if (/^https?:/.test(REN.trailer)) { ver.target = "_blank"; ver.rel = "noopener"; }
+			else ver.addEventListener("click", function (e) { e.preventDefault(); abrir([{ video: REN.trailer, pie: "Tráiler" }], 0); });
+		});
 	}
+
+	// ---- Un secreto: tocar el título ocho veces, una por amigo ----
+	var toques = 0, titulo = uno("#inicio h1"), gancho = uno("#inicio .gancho");
+	titulo.addEventListener("click", function () {
+		if (++toques % 8) return;
+		fondo.ir(toques % 16 ? 0 : 3);
+		gancho.textContent = toques % 16 ? "Kaede, Goro, Ayame, Shino, Hana, Naoki, Jun, Ichiro. Los nombraste a los ocho." : "Ahora prueba a quedarte quieto junto a uno de ellos.";
+	});
 
 	// ---- Visor: amplía cualquier foto con enlace (la galería y los reinos) ----
 	var visor = uno("#visor"), v_foto = uno("#v_foto"), v_video = uno("#v_video"), serie = [], cual = 0;

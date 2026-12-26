@@ -55,6 +55,9 @@ window.NOVEDADES = [
 		"1 contra 1 en la misma pantalla: Ren contra uno de sus amigos, con teclado o mandos.",
 		"El santuario del lago ahora es un templo amurallado, con pagoda, campana y tambor que se pueden tocar.",
 		"El propulsor impulsa y deja planear.",
+		"Primer tráiler, filmado dentro del juego.",
+		"Una demo en camino: el Sendero, el Bosque y la última noche de Kaede.",
+		"Algunos secretos. No los vamos a contar.",
 		"Hasta seis partidas con nombre, y un aviso de cuándo fue el último guardado antes de salir."] },
 	{ fecha: "2026-12-25", dia: "25 de diciembre", titulo: "El mundo es un recuerdo", cambios: [
 		"Los gráficos mejoran con cada amigo: de letras a píxeles, y de ahí a todo el detalle.",
