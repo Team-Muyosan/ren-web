@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Privacidad | Ren: Echoes of Honor</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="img/icono.svg">
+</head>
+<body>
+<header class="barra">
+	<a class="marca" href="index.html"><img src="img/icono.svg" width="34" height="34" alt="">REN</a>
+	<button type="button" class="abre_menu" popovertarget="menu">Menú</button>
+	<nav id="menu" popover aria-label="Principal">
+		<a href="index.html#historia">Historia</a>
+		<a href="index.html#gameplay">Gameplay</a>
+		<a href="index.html#galeria">Galería</a>
+		<a href="index.html#requisitos">Requisitos</a>
+		<a class="boton" href="cuenta.html">Mi cuenta</a>
+	</nav>
+</header>
+<main class="hoja">
+	<h1>Privacidad</h1>
+	<p>La cuenta es opcional: el juego completo funciona sin ella y sin conexión.</p>
+	<h2>Qué guardamos</h2>
+	<ul>
+		<li>Tu correo, para mandarte el código con el que entras.</li>
+		<li>Cuándo creaste la cuenta y cuándo entraste.</li>
+		<li>Qué códigos canjeaste y cuándo.</li>
+		<li>Los intentos fallidos de canje, para frenar a quien prueba códigos al azar. Se limpian en tu siguiente canje, cuando pasó más de una hora.</li>
+	</ul>
+	<h2>Qué no hacemos</h2>
+	<p>No vendemos ni compartimos tu correo, no mandamos publicidad y esta web no tiene rastreadores ni cookies.</p>
+	<h2>Dónde está</h2>
+	<p>En Supabase, el servicio que usamos como servidor. Los correos con el código salen por Gmail. Como cualquier servidor, los dos ven la dirección de internet desde la que te conectas.</p>
+	<h2>Cómo borrarlo</h2>
+	<p>Desde <a href="cuenta.html">Mi cuenta</a>, en «Borrar la cuenta». Se elimina en el momento. Queda anotado que los códigos se usaron, pero ya no por quién.</p>
+	<p id="contacto" hidden>¿Dudas? Escribe a <a id="mail"></a>.</p>
+</main>
+<footer class="pie"><span>© 2026 Team Muyosan</span><a href="index.html">Volver al inicio</a></footer>
+<script src="config.js"></script>
+<script src="privacidad.js"></script>
+</body>
+</html>

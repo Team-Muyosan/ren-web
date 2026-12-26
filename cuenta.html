@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://mvmelhzwupnsxlzgamhw.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mi cuenta | Ren: Echoes of Honor</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="img/icono.svg">
+</head>
+<body>
+<header class="barra">
+	<a class="marca" href="index.html"><img src="img/icono.svg" width="34" height="34" alt="">REN</a>
+	<button type="button" class="abre_menu" popovertarget="menu">Menú</button>
+	<nav id="menu" popover aria-label="Principal">
+		<a href="index.html#historia">Historia</a>
+		<a href="index.html#gameplay">Gameplay</a>
+		<a href="index.html#galeria">Galería</a>
+		<a href="index.html#requisitos">Requisitos</a>
+		<a class="boton" href="cuenta.html" aria-current="page">Mi cuenta</a>
+	</nav>
+</header>
+<main class="hoja con_foto">
+	<h1 id="titulo">Mi cuenta</h1>
+	<p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+	<noscript><p>Esta página necesita JavaScript para hablar con el servidor.</p></noscript>
+
+	<form class="panel" id="p_correo" hidden novalidate>
+		<p>Escribe tu correo y te mandamos un código para entrar. No hace falta contraseña.</p>
+		<label>Correo<input id="correo" type="email" autocomplete="email" maxlength="254" required></label>
+		<button class="boton">Enviar código</button>
+		<p class="tenue">Al entrar aceptas cómo cuidamos tus datos: <a href="privacidad.html">privacidad</a>.</p>
+	</form>
+
+	<form class="panel" id="p_entrar" hidden novalidate>
+		<p>Te mandamos un código a <b id="a_quien"></b>. Puede tardar un minuto; mira también en correo no deseado.</p>
+		<label>Código del correo<input id="pin" class="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>
+		<div class="botones"><button class="boton">Entrar</button><button type="button" class="boton suave" id="otro">Enviar otro</button><button type="button" class="boton suave" id="cambiar">Cambiar el correo</button></div>
+	</form>
+
+	<div id="adentro" hidden>
+		<div class="panel">
+			<p>Entraste como <b id="soy"></b></p>
+			<button class="boton suave" id="salir">Cerrar sesión</button>
+		</div>
+		<br>
+		<form class="panel" id="p_canje" novalidate>
+			<h2>Canjear un código</h2>
+			<p>Cada código sirve una sola vez y queda en tu cuenta para siempre.</p>
+			<label>Código<input id="codigo" class="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="24"></label>
+			<button class="boton">Canjear</button>
+			<p class="aviso" id="aviso_canje" role="status" aria-live="polite"></p>
+		</form>
+		<div class="panel">
+			<h2>Tus ediciones</h2>
+			<ul class="lista" id="ediciones"></ul>
+			<p class="tenue">En el juego: menú principal, CUENTA, y entra con este mismo correo.</p>
+		</div>
+		<br>
+		<div class="panel">
+			<h2>Borrar la cuenta</h2>
+			<p>Se borran tu correo y tus ediciones. Los códigos que ya usaste no vuelven a servir.</p>
+			<button class="boton suave" id="borrar">Borrar mi cuenta</button>
+			<form class="panel" id="p_borrar" hidden novalidate>
+				<label>Para confirmar, escribe tu correo<input id="confirma" type="email" autocomplete="off"></label>
+				<div class="botones"><button class="boton peligro">Borrar para siempre</button><button type="button" class="boton suave" id="no_borrar">Mejor no</button></div>
+			</form>
+			<p class="aviso" id="aviso_borrar" role="status" aria-live="polite"></p>
+		</div>
+	</div>
+</main>
+<footer class="pie"><span>© 2026 Team Muyosan</span><a href="privacidad.html">Privacidad</a></footer>
+<script src="config.js"></script>
+<script src="cuenta.js"></script>
+</body>
+</html>

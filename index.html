@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ren: Echoes of Honor</title>
+<meta name="description" content="Ren perdió a sus ocho amigos en una guerra. Hoy vuelve a recordarlos. Un juego de acción con katana de Team Muyosan para PC.">
+<meta name="theme-color" content="#12101d">
+<meta property="og:title" content="Ren: Echoes of Honor">
+<meta property="og:description" content="Ren perdió a sus ocho amigos en una guerra. Hoy vuelve a recordarlos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://team-muyosan.github.io/ren-web/">
+<meta property="og:image" content="https://team-muyosan.github.io/ren-web/img/completo.jpg">
+<link rel="icon" href="img/icono.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="barra">
+	<a class="marca" href="index.html"><img src="img/icono.svg" width="34" height="34" alt="">REN</a>
+	<button type="button" class="abre_menu" popovertarget="menu">Menú</button>
+	<nav id="menu" popover aria-label="Principal">
+		<a href="#historia">Historia</a>
+		<a href="#gameplay">Gameplay</a>
+		<a href="#galeria">Galería</a>
+		<a href="#requisitos">Requisitos</a>
+		<a class="boton" href="cuenta.html">Mi cuenta</a>
+	</nav>
+</header>
+
+<main>
+<section class="inicio" id="inicio">
+	<div class="arte" aria-hidden="true">
+		<img src="img/completo.jpg" alt="">
+		<canvas class="arte_templo" width="1280" height="720" hidden></canvas>
+		<canvas class="arte_brasas"></canvas>
+	</div>
+	<div class="texto">
+		<h1>REN<span>Echoes of Honor</span></h1>
+		<p class="gancho">Ren perdió a sus ocho amigos en una guerra. Vuelve a encontrarlos, uno por uno, y decide si honrarlos o profanarlos.</p>
+		<div class="botones">
+			<a class="boton grande" data-tienda target="_blank" rel="noopener" hidden>Ver en la tienda</a>
+			<a class="boton grande" href="#gameplay">Mira cómo se juega</a>
+			<span class="pronto" data-pronto>Muy pronto en PC con Windows</span>
+		</div>
+	</div>
+	<div class="mando" id="mando" hidden>
+		<p id="dice" role="status"></p>
+		<div class="pasos" id="pasos" role="group" aria-label="Cuántos amigos recuerda Ren">
+			<button type="button" aria-label="Ningún amigo">0</button><button type="button" aria-label="Dos amigos">2</button><button type="button" aria-label="Cuatro amigos">4</button><button type="button" aria-label="Seis amigos">6</button>
+		</div>
+		<button type="button" class="llave" id="mover"></button>
+	</div>
+</section>
+
+<section class="franja historia" id="historia">
+	<div>
+		<h2>Diez años después, vuelve a despedirse</h2>
+		<p>Ren perdió a sus ocho amigos en una guerra. En Kuroame hay una máquina que guarda lo que se recuerda de los muertos, y Ren entra a decirles adiós.</p>
+		<p>La máquina lo deja adentro. El sendero, la aldea y los reinos que recorres son los que Ren recuerda, y se ven mejor con cada amigo que vuelve a encontrar.</p>
+	</div>
+	<img src="img/juego/historia.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Ren y su dron miran el templo amurallado desde el camino">
+</section>
+
+<section class="franja gameplay" id="gameplay">
+	<h2>Cómo se juega</h2>
+	<div class="mecanicas">
+		<article class="mecanica ancha">
+			<img src="img/juego/pelea_1.jpg" loading="lazy" decoding="async" alt="Ren levanta la katana frente a un samurái en el templo">
+			<img class="otra" src="img/juego/pelea_2.jpg" loading="lazy" decoding="async" alt="El corte llega y saltan chispas">
+			<div><h3>Katana y parry</h3><p>Cinco posturas, golpes que se encadenan y un desvío que, justo a tiempo, deja al enemigo abierto.</p></div>
+			<button type="button" aria-pressed="false" aria-label="Katana y parry: ver la otra foto"></button>
+		</article>
+		<article class="mecanica ">
+			<img src="img/juego/honrar.jpg" loading="lazy" decoding="async" alt="Ichiro de día, frente al templo">
+			<img class="otra" src="img/juego/profanar.jpg" loading="lazy" decoding="async" alt="Ichiro de noche, con otra armadura">
+			<div><h3>Honrar o profanar</h3><p>Frente a cada amigo eliges un duelo de entrenamiento o uno a muerte. Cambian la técnica que aprendes, tus trajes y el final.</p></div>
+			<button type="button" aria-pressed="false" aria-label="Honrar o profanar: ver la otra foto"></button>
+		</article>
+		<article class="mecanica ">
+			<img src="img/juego/vuelo.jpg" loading="lazy" decoding="async" alt="Ren sube con el propulsor junto al muro del templo">
+			<img class="otra" src="img/juego/shira.jpg" loading="lazy" decoding="async" alt="Ren y Shira, su dron, de noche">
+			<div><h3>Propulsor y Shira</h3><p>Salta, impúlsate y planea por encima de los muros. Shira, tu dron, vuela contigo y revisa lo que hay cerca.</p></div>
+			<button type="button" aria-pressed="false" aria-label="Propulsor y Shira: ver la otra foto"></button>
+		</article>
+		<article class="mecanica ancha">
+			<img src="img/juego/versus_1.jpg" loading="lazy" decoding="async" alt="Pantalla dividida: Ren contra Ayame">
+			<img class="otra" src="img/juego/versus_2.jpg" loading="lazy" decoding="async" alt="Los dos chocan sus katanas">
+			<div><h3>1 contra 1 en la misma pantalla</h3><p>Ren contra uno de sus amigos, con teclado o mandos y la misma vida. Se abre al terminar la historia.</p></div>
+			<button type="button" aria-pressed="false" aria-label="1 contra 1 en la misma pantalla: ver la otra foto"></button>
+		</article>
+	</div>
+</section>
+
+<section class="ocho" id="amigos" data-lado="luz">
+	<h2>Ocho amigos, y qué hacer con cada uno</h2>
+	<div class="ocho_cuerpo">
+		<div class="nombres" role="group" aria-label="Elige a un amigo">
+			<button type="button" data-id="kaede" aria-pressed="true">KAEDE</button>
+			<button type="button" data-id="goro" aria-pressed="false">GORO</button>
+			<button type="button" data-id="ayame" aria-pressed="false">AYAME</button>
+			<button type="button" data-id="shino" aria-pressed="false">SHINO</button>
+			<button type="button" data-id="hana" aria-pressed="false">HANA</button>
+			<button type="button" data-id="naoki" aria-pressed="false">NAOKI</button>
+			<button type="button" data-id="jun" aria-pressed="false">JUN</button>
+			<button type="button" data-id="ichiro" aria-pressed="false">ICHIRO</button>
+		</div>
+		<img class="retrato" id="a_foto" src="img/amigos/kaede_luz.jpg" width="600" height="800" alt="KAEDE">
+		<div class="voz">
+			<div class="camino" role="group" aria-label="Qué hacer frente a su estatua"><button type="button" data-lado="luz" aria-pressed="true">Honrar</button><button type="button" data-lado="sombra" aria-pressed="false">Profanar</button></div>
+			<p class="regla" id="a_regla">Un combate de entrenamiento, como los de antes.</p>
+			<div aria-live="polite">
+				<blockquote id="a_frase">¿Una última carrera, entonces? Mírame bien los pies y trata de seguirme.</blockquote>
+				<p id="a_quien">Amiga de la infancia de Ren y la más rápida. Se reía hasta del miedo.</p>
+				<h3 id="a_tecnica">CORTE DE VIENTO</h3>
+				<p id="a_dice">Un corte que avanza varios metros y atraviesa a los enemigos.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="reinos" id="reinos">
+	<div class="franja dos"><h2>Dieciocho reinos</h2>
+	<div><p>Cada uno tiene su jefe, sus reglas y su manera de pelear. Se baja piso por piso, y ninguno se parece al anterior.</p>
+	<p>El mapa no marca lo escondido: se busca, con Shira, tu dron, como única ayuda.</p></div></div>
+	<ul class="mosaico" id="mosaico">
+		<li><a href="img/reinos/grandes/raices.jpg" data-pie="Las raíces hundidas"><img src="img/reinos/raices.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>Las raíces hundidas</span></a></li>
+		<li><a href="img/reinos/grandes/fragua.jpg" data-pie="La fragua sin sol"><img src="img/reinos/fragua.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>La fragua sin sol</span></a></li>
+		<li><a href="img/reinos/grandes/nieve.jpg" data-pie="El invierno enterrado"><img src="img/reinos/nieve.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El invierno enterrado</span></a></li>
+		<li><a href="img/reinos/grandes/papel.jpg" data-pie="La ciudad de papel"><img src="img/reinos/papel.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>La ciudad de papel</span></a></li>
+		<li><a href="img/reinos/grandes/marea.jpg" data-pie="El mar debajo del lago"><img src="img/reinos/marea.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El mar debajo del lago</span></a></li>
+		<li><a href="img/reinos/grandes/acero.jpg" data-pie="El campo de las mil espadas"><img src="img/reinos/acero.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El campo de las mil espadas</span></a></li>
+		<li><a href="img/reinos/grandes/cielo.jpg" data-pie="El cielo hundido"><img src="img/reinos/cielo.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El cielo hundido</span></a></li>
+		<li><a href="img/reinos/grandes/viento.jpg" data-pie="El altiplano sin suelo"><img src="img/reinos/viento.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El altiplano sin suelo</span></a></li>
+		<li><a href="img/reinos/grandes/maquina.jpg" data-pie="El mundo de las máquinas"><img src="img/reinos/maquina.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El mundo de las máquinas</span></a></li>
+		<li><a href="img/reinos/grandes/noche.jpg" data-pie="La noche entera"><img src="img/reinos/noche.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>La noche entera</span></a></li>
+		<li><a href="img/reinos/grandes/guerra.jpg" data-pie="La última noche"><img src="img/reinos/guerra.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>La última noche</span></a></li>
+		<li><a href="img/reinos/grandes/arena.jpg" data-pie="La arena que cuenta"><img src="img/reinos/arena.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>La arena que cuenta</span></a></li>
+		<li><a href="img/reinos/grandes/cristal.jpg" data-pie="El eco de cristal"><img src="img/reinos/cristal.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El eco de cristal</span></a></li>
+		<li><a href="img/reinos/grandes/juguete.jpg" data-pie="El cuarto de los niños"><img src="img/reinos/juguete.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El cuarto de los niños</span></a></li>
+		<li><a href="img/reinos/grandes/rayo.jpg" data-pie="La tormenta que no cae"><img src="img/reinos/rayo.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>La tormenta que no cae</span></a></li>
+		<li><a href="img/reinos/grandes/sueno.jpg" data-pie="El sueño largo"><img src="img/reinos/sueno.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>El sueño largo</span></a></li>
+		<li><a href="img/reinos/grandes/oro.jpg" data-pie="La ciudad de los que ganaron"><img src="img/reinos/oro.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>La ciudad de los que ganaron</span></a></li>
+		<li><a href="img/reinos/grandes/olvido.jpg" data-pie="La tierra sin nombre"><img src="img/reinos/olvido.jpg" loading="lazy" decoding="async" width="800" height="450" alt=""><span>La tierra sin nombre</span></a></li>
+	</ul>
+</section>
+
+<section class="franja vestidor" id="trajes" data-lado="luz">
+	<img class="retrato" id="t_foto" src="img/trajes/laca_luz.jpg" width="600" height="800" loading="lazy" decoding="async" alt="LACA ROJA">
+	<div class="ropa">
+		<h2>Setenta trajes, dos veces</h2>
+		<p>Cada traje da una ventaja propia y cambia según el camino que elijas.</p>
+		<div class="camino" role="group" aria-label="Camino"><button type="button" data-lado="luz" aria-pressed="true">Luz</button><button type="button" data-lado="sombra" aria-pressed="false">Oscuridad</button></div>
+		<div class="perchas" role="group" aria-label="Elige un traje">
+			<button type="button" data-id="laca" aria-pressed="true"><img src="img/trajes/laca_luz.jpg" loading="lazy" decoding="async" alt=""><span>Laca</span></button>
+			<button type="button" data-id="tengu" aria-pressed="false"><img src="img/trajes/tengu_luz.jpg" loading="lazy" decoding="async" alt=""><span>Tengu</span></button>
+			<button type="button" data-id="neon" aria-pressed="false"><img src="img/trajes/neon_luz.jpg" loading="lazy" decoding="async" alt=""><span>Neón</span></button>
+			<button type="button" data-id="komuso" aria-pressed="false"><img src="img/trajes/komuso_luz.jpg" loading="lazy" decoding="async" alt=""><span>Flauta</span></button>
+			<button type="button" data-id="astronomo" aria-pressed="false"><img src="img/trajes/astronomo_luz.jpg" loading="lazy" decoding="async" alt=""><span>Cielo</span></button>
+			<button type="button" data-id="buzo" aria-pressed="false"><img src="img/trajes/buzo_luz.jpg" loading="lazy" decoding="async" alt=""><span>Buzo</span></button>
+			<button type="button" data-id="farolera" aria-pressed="false"><img src="img/trajes/farolera_luz.jpg" loading="lazy" decoding="async" alt=""><span>Faroles</span></button>
+			<button type="button" data-id="soldado_juguete" aria-pressed="false"><img src="img/trajes/soldado_juguete_luz.jpg" loading="lazy" decoding="async" alt=""><span>Madera</span></button>
+		</div>
+		<div aria-live="polite"><h3 id="t_nombre">LACA ROJA</h3><p id="t_dice">Diecisiete manos de pintura. La última, ayer.</p></div>
+	</div>
+</section>
+
+<section class="galeria" id="galeria">
+	<div class="franja"><h2>Galería</h2><p>Capturas del juego. Toca una para ampliarla.</p></div>
+	<div class="fotos" id="fotos">
+		<div class="trailer grande" id="trailer"><span>Tráiler en camino</span></div>
+	</div>
+</section>
+
+<section class="franja novedades" id="novedades">
+	<h2>Novedades</h2>
+	<ol id="avances"></ol>
+</section>
+
+<section class="franja" id="ediciones">
+	<div class="dos">
+		<h2>Ediciones</h2>
+		<div><p>Cambian cómo se ve Ren, nunca cuánto pega. Nadie juega con ventaja por tener una.</p>
+		<p>Cada edición se activa con un código de un solo uso, desde aquí o desde el menú del juego.</p></div>
+	</div>
+	<div class="ediciones">
+		<article class="edicion gold">
+			<img src="img/gold.jpg" loading="lazy" decoding="async" alt="Ren con armadura negra reparada con oro y una luna dorada en el casco">
+			<div><h3>GOLD</h3><p>Lo que se rompió, unido otra vez con oro. Diez trajes, y piezas para la katana, el propulsor y Shira.</p>
+			<a class="boton" data-compra="gold" hidden>Comprar GOLD</a><span class="boton apagado">Todavía no está a la venta</span></div>
+		</article>
+		<article class="edicion platinum">
+			<img src="img/platinum.jpg" loading="lazy" decoding="async" alt="Ren con armadura blanca, velo y un halo de plata">
+			<div><h3>PLATINUM</h3><p>La luz fría de la primera nevada. Todo lo de GOLD y veinte trajes más, con sus propias piezas.</p>
+			<a class="boton" data-compra="platinum" hidden>Comprar PLATINUM</a><span class="boton apagado">Todavía no está a la venta</span></div>
+		</article>
+	</div>
+</section>
+
+<section class="canje">
+	<h2>¿Ya tienes un código?</h2>
+	<p>Entra con tu correo, sin contraseña, y escríbelo. Lo que trae te espera en el juego la próxima vez que lo abras con la misma cuenta.</p>
+	<a class="boton grande" href="cuenta.html">Canjear un código</a>
+</section>
+
+<section class="franja requisitos" id="requisitos">
+	<div>
+		<h2>Requisitos</h2>
+		<p>Está hecho para PC modestas: lo desarrollamos y lo medimos en una con 4 GB de memoria y sin placa de video aparte.</p>
+		<a class="boton grande" data-tienda target="_blank" rel="noopener" hidden>Ver en la tienda</a>
+		<p class="pronto" data-pronto>Todavía no salió. Cuando salga, aquí va a estar el enlace a la tienda: desde esta web no se descarga nada.</p>
+	</div>
+	<dl>
+		<div><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd></div>
+		<div><dt>Procesador</dt><dd>Intel Core i3 de 11.ª generación o similar</dd></div>
+		<div><dt>Memoria</dt><dd>4 GB</dd></div>
+		<div><dt>Gráficos</dt><dd>Integrados, como Intel UHD, con OpenGL 3.3</dd></div>
+		<div><dt>Rendimiento</dt><dd>30 FPS en Calidad en ese equipo. Hay otros modos más livianos.</dd></div>
+		<div><dt>Controles</dt><dd>Teclado y mouse, o mando de Xbox o PlayStation</dd></div>
+		<div><dt>Conexión</dt><dd>No hace falta para jugar. Solo para la cuenta y el canje.</dd></div>
+	</dl>
+</section>
+</main>
+
+<footer class="pie"><span>© 2026 Team Muyosan</span><nav id="redes" aria-label="Redes y contacto"></nav><a href="privacidad.html">Privacidad</a></footer>
+
+<dialog class="visor" id="visor" aria-label="Foto ampliada">
+	<div class="marco">
+		<img id="v_foto" alt=""><video id="v_video" controls playsinline hidden></video>
+		<div class="v_barra"><p id="v_pie"></p><span id="v_cuenta"></span>
+			<button type="button" data-paso="-1" aria-label="Anterior">←</button><button type="button" data-paso="1" aria-label="Siguiente">→</button><button type="button" data-cerrar>Cerrar</button></div>
+	</div>
+</dialog>
+<script src="config.js"></script>
+<script src="datos.js"></script>
+<script src="fondo.js"></script>
+<script src="movimiento.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
